@@ -82,14 +82,19 @@ export function CallSimulator() {
   useEffect(() => {
     if (!playing) return;
     if (visibleCount >= scenario.lines.length) {
-      setPlaying(false);
-      setDone(true);
       return;
     }
     const current = scenario.lines[visibleCount];
     const delay = Math.min(2600, 900 + current.text.length * 18);
     timerRef.current = window.setTimeout(() => {
-      setVisibleCount((c) => c + 1);
+      setVisibleCount((c) => {
+        const next = c + 1;
+        if (next >= scenario.lines.length) {
+          setPlaying(false);
+          setDone(true);
+        }
+        return next;
+      });
     }, delay);
     return () => clearTimer();
   }, [playing, visibleCount, scenario]);
@@ -118,21 +123,21 @@ export function CallSimulator() {
 
   return (
     <section id="simulador" className="border-b border-line bg-white scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-        <div className="grid md:grid-cols-12 gap-10 md:gap-12">
-          <div className="md:col-span-4">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 py-12 sm:py-16 md:py-24">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-4">
             <p className="text-[0.9rem] text-slate mb-4 flex items-center gap-3">
-              <span className="inline-block w-6 h-px bg-cyan" aria-hidden="true" />
+              <span className="inline-block w-6 h-px bg-cyan shrink-0" aria-hidden="true" />
               Simulador
             </p>
-            <h2 className="font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.12] tracking-[-0.02em] text-ink max-w-[22rem]">
+            <h2 className="font-display text-[clamp(1.85rem,5vw,3rem)] leading-[1.12] tracking-[-0.02em] text-ink max-w-[22rem]">
               Así suena una llamada atendida por Vozia.
             </h2>
             <p className="mt-5 text-[1rem] leading-[1.8] text-slate max-w-[26rem]">
               Elige un escenario y reproduce la conversación. El agente entiende el motivo, responde con contexto y cierra con una acción concreta.
             </p>
 
-            <div className="mt-8 space-y-2" role="radiogroup" aria-label="Escenario">
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2" role="radiogroup" aria-label="Escenario">
               {SCENARIOS.map((s) => {
                 const active = s.id === scenario.id;
                 return (
@@ -148,7 +153,7 @@ export function CallSimulator() {
                     }`}
                   >
                     <span className="block text-[0.92rem] font-medium">{s.label}</span>
-                    <span className="block text-[0.8rem] mt-0.5 opacity-80">{s.negocio}</span>
+                    <span className="block text-[0.8rem] mt-0.5 opacity-80 leading-snug">{s.negocio}</span>
                   </button>
                 );
               })}
@@ -159,12 +164,12 @@ export function CallSimulator() {
             </p>
           </div>
 
-          <div className="md:col-span-8">
+          <div className="lg:col-span-8 min-w-0">
             <div className="border border-line rounded-lg bg-paper overflow-hidden">
-              <div className="px-5 py-4 border-b border-line flex flex-wrap items-center justify-between gap-4 bg-white">
+              <div className="px-4 sm:px-5 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
                 <div className="flex items-center gap-3 min-w-0">
                   <span
-                    className={`inline-block w-2 h-2 rounded-full ${
+                    className={`inline-block w-2 h-2 rounded-full shrink-0 ${
                       playing ? "bg-cyan" : done ? "bg-ink/30" : "bg-[#cbd5c9]"
                     }`}
                     aria-hidden="true"
@@ -176,7 +181,7 @@ export function CallSimulator() {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   {!playing ? (
                     <button
                       onClick={start}
@@ -201,7 +206,7 @@ export function CallSimulator() {
                   )}
                   <button
                     onClick={() => reset()}
-                    className="inline-flex items-center h-9 px-4 rounded-[4px] text-slate text-[0.82rem] hover:text-ink transition-colors"
+                    className="inline-flex items-center h-9 px-3 sm:px-4 rounded-[4px] text-slate text-[0.82rem] hover:text-ink transition-colors"
                   >
                     Reiniciar
                   </button>
@@ -212,9 +217,9 @@ export function CallSimulator() {
                 <div className="h-full bg-cyan transition-all duration-500" style={{ width: `${progress}%` }} />
               </div>
 
-              <div ref={listRef} className="p-5 md:p-6 min-h-[340px] max-h-[420px] overflow-y-auto space-y-4">
+              <div ref={listRef} className="p-4 sm:p-5 md:p-6 min-h-[300px] sm:min-h-[340px] max-h-[420px] overflow-y-auto space-y-4">
                 {shown.length === 0 ? (
-                  <div className="h-[300px] flex items-center justify-center text-center">
+                  <div className="min-h-[260px] sm:min-h-[300px] flex items-center justify-center text-center px-4">
                     <p className="text-[0.9rem] text-slate/70 max-w-[20rem] leading-relaxed">
                       Pulsa reproducir para escuchar cómo el agente gestiona la llamada paso a paso.
                     </p>
@@ -227,12 +232,12 @@ export function CallSimulator() {
                         key={i}
                         className={`reveal-line flex ${isAgent ? "justify-start" : "justify-end"}`}
                       >
-                        <div className={`max-w-[85%] md:max-w-[75%] ${isAgent ? "" : ""}`}>
+                        <div className="max-w-[92%] sm:max-w-[85%] md:max-w-[75%] min-w-0">
                           <p className={`text-[0.72rem] mb-1.5 ${isAgent ? "text-slate" : "text-slate text-right"}`}>
                             {isAgent ? "Agente Vozia" : "Persona que llama"}
                           </p>
                           <div
-                            className={`px-4 py-3 rounded-lg text-[0.9rem] leading-[1.7] ${
+                            className={`px-4 py-3 rounded-lg text-[0.88rem] sm:text-[0.9rem] leading-[1.7] ${
                               isAgent
                                 ? "bg-ink text-white/90 rounded-tl-[2px]"
                                 : "bg-mist text-ink border border-[#cfe7eb] rounded-tr-[2px]"
@@ -247,14 +252,14 @@ export function CallSimulator() {
                 )}
               </div>
 
-              <div className="px-5 py-4 border-t border-line bg-white flex flex-wrap items-center justify-between gap-3">
+              <div className="px-4 sm:px-5 py-4 border-t border-line bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
                 <p className="text-[0.78rem] text-slate">
                   {visibleCount} de {scenario.lines.length} intervenciones
                 </p>
                 {done && (
-                  <p className="text-[0.8rem] text-ink flex items-center gap-2">
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan" aria-hidden="true" />
-                    {scenario.outcome}
+                  <p className="text-[0.8rem] text-ink flex items-start sm:items-center gap-2">
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan shrink-0 mt-1.5 sm:mt-0" aria-hidden="true" />
+                    <span>{scenario.outcome}</span>
                   </p>
                 )}
               </div>

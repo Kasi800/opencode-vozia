@@ -115,14 +115,14 @@ export function Dashboard({
 
   return (
     <section id="panel" className="scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 py-12 sm:py-16 md:py-24">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 sm:mb-10">
           <div className="max-w-[40rem]">
             <p className="text-[0.9rem] text-slate mb-4 flex items-center gap-3">
-              <span className="inline-block w-6 h-px bg-cyan" aria-hidden="true" />
+              <span className="inline-block w-6 h-px bg-cyan shrink-0" aria-hidden="true" />
               Panel de operaciones
             </p>
-            <h2 className="font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.12] tracking-[-0.02em] text-ink">
+            <h2 className="font-display text-[clamp(1.85rem,5vw,3rem)] leading-[1.12] tracking-[-0.02em] text-ink">
               Cada llamada, registrada. Cada respuesta, a mano.
             </h2>
             <p className="mt-5 text-[1rem] leading-[1.8] text-slate max-w-[36rem]">
@@ -131,7 +131,7 @@ export function Dashboard({
           </div>
           <button
             onClick={refreshCalls}
-            className="self-start inline-flex items-center gap-2 h-10 px-4 rounded-[4px] border border-line text-[0.84rem] text-slate hover:text-ink hover:border-ink/25 transition-colors bg-white"
+            className="self-start inline-flex items-center gap-2 min-h-10 px-4 rounded-[4px] border border-line text-[0.84rem] text-slate hover:text-ink hover:border-ink/25 transition-colors bg-white"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -141,26 +141,26 @@ export function Dashboard({
           </button>
         </div>
 
-        <div className="grid grid-cols-3 gap-px bg-line border border-line rounded-lg overflow-hidden mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-line border border-line rounded-lg overflow-hidden mb-8">
           <div className="bg-white px-5 py-5">
             <p className="text-[0.78rem] text-slate mb-2">Llamadas registradas</p>
-            <p className="font-display text-[2rem] leading-none text-ink tabular-nums">{total}</p>
+            <p className="font-display text-[1.85rem] sm:text-[2rem] leading-none text-ink tabular-nums">{total}</p>
           </div>
           <div className="bg-white px-5 py-5">
             <p className="text-[0.78rem] text-slate mb-2">Con cita agendada</p>
-            <p className="font-display text-[2rem] leading-none text-ink tabular-nums">{agendadas}</p>
+            <p className="font-display text-[1.85rem] sm:text-[2rem] leading-none text-ink tabular-nums">{agendadas}</p>
           </div>
           <div className="bg-white px-5 py-5">
             <p className="text-[0.78rem] text-slate mb-2">Pendientes de confirmar</p>
-            <p className="font-display text-[2rem] leading-none text-ink tabular-nums">{pendientes}</p>
+            <p className="font-display text-[1.85rem] sm:text-[2rem] leading-none text-ink tabular-nums">{pendientes}</p>
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8">
+          <div className="lg:col-span-7 min-w-0">
             <div className="bg-white border border-line rounded-lg overflow-hidden">
-              <div className="px-5 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-                <div className="flex items-center gap-2">
+              <div className="px-4 sm:px-5 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+                <div className="flex items-center gap-2 flex-wrap">
                   {(["todas", "agendada", "pendiente"] as const).map((f) => {
                     const active = filter === f;
                     const label = f === "todas" ? "Todas" : f === "agendada" ? "Con cita" : "Pendientes";
@@ -177,14 +177,14 @@ export function Dashboard({
                     );
                   })}
                 </div>
-                <label className="block">
+                <label className="block w-full sm:w-auto">
                   <span className="sr-only">Buscar llamada</span>
                   <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Buscar por empresa o motivo..."
-                    className="h-9 w-full sm:w-64 px-3 rounded-[4px] border border-line bg-paper text-[0.82rem] placeholder:text-slate/55 focus:border-cyan"
+                    className="h-10 sm:h-9 w-full sm:w-64 px-3 rounded-[4px] border border-line bg-paper text-[0.82rem] placeholder:text-slate/55 focus:border-cyan"
                   />
                 </label>
               </div>
@@ -193,7 +193,7 @@ export function Dashboard({
                 <table className="w-full text-left text-[0.84rem] min-w-[640px]">
                   <thead>
                     <tr className="border-b border-line text-slate text-[0.76rem]">
-                      <th className="font-medium px-5 py-3">Empresa</th>
+                      <th className="font-medium px-4 sm:px-5 py-3">Empresa</th>
                       <th className="font-medium px-4 py-3">Motivo</th>
                       <th className="font-medium px-4 py-3">Fecha</th>
                       <th className="font-medium px-4 py-3">Estado</th>
@@ -210,7 +210,7 @@ export function Dashboard({
                             active ? "bg-mist" : "hover:bg-paper"
                           }`}
                         >
-                          <td className="px-5 py-3.5 align-top">
+                          <td className="px-4 sm:px-5 py-3.5 align-top">
                             <p className="text-ink font-medium leading-snug">{c.empresa_cliente}</p>
                             <p className="text-[0.75rem] text-slate mt-0.5">{c.telefono_origen}</p>
                           </td>
@@ -244,7 +244,7 @@ export function Dashboard({
               </div>
             </div>
 
-            <div className="mt-4 bg-white border border-line rounded-lg p-5">
+            <div className="mt-4 bg-white border border-line rounded-lg p-4 sm:p-5">
               <p className="text-[0.76rem] text-slate mb-2">Transcripción de la llamada seleccionada</p>
               {selected ? (
                 <div>
@@ -260,10 +260,10 @@ export function Dashboard({
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="bg-ink text-white rounded-lg p-6">
+          <div className="lg:col-span-5 min-w-0">
+            <div className="bg-ink text-white rounded-lg p-5 sm:p-6">
               <p className="text-[0.76rem] text-cyan mb-2">Base de conocimientos</p>
-              <h3 className="font-display text-[1.6rem] leading-[1.15] tracking-[-0.01em] mb-2">
+              <h3 className="font-display text-[1.45rem] sm:text-[1.6rem] leading-[1.15] tracking-[-0.01em] mb-2">
                 Añadir una pregunta frecuente
               </h3>
               <p className="text-[0.84rem] text-white/65 leading-relaxed mb-6">
@@ -312,11 +312,11 @@ export function Dashboard({
                     required
                   />
                 </div>
-                <div className="flex items-center gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center justify-center h-10 px-5 rounded-[4px] bg-cyan text-ink text-[0.86rem] font-medium hover:bg-cyan-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="inline-flex items-center justify-center min-h-10 px-5 rounded-[4px] bg-cyan text-ink text-[0.86rem] font-medium hover:bg-cyan-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {saving ? "Guardando..." : "Guardar"}
                   </button>
@@ -327,18 +327,18 @@ export function Dashboard({
             </div>
 
             <div className="mt-4 bg-white border border-line rounded-lg overflow-hidden">
-              <div className="px-5 py-4 border-b border-line flex items-baseline justify-between gap-4">
+              <div className="px-4 sm:px-5 py-4 border-b border-line flex items-baseline justify-between gap-4">
                 <p className="text-[0.9rem] font-medium text-ink">Preguntas guardadas</p>
                 <span className="text-[0.75rem] text-slate tabular-nums">{faqs.length}</span>
               </div>
               <div className="max-h-[340px] overflow-y-auto divide-y divide-line">
                 {faqs.length === 0 ? (
-                  <p className="px-5 py-8 text-[0.86rem] text-slate leading-relaxed">
+                  <p className="px-4 sm:px-5 py-8 text-[0.86rem] text-slate leading-relaxed">
                     Aún no hay preguntas frecuentes. Añade la primera para empezar a construir la base de conocimientos.
                   </p>
                 ) : (
                   faqs.map((faq) => (
-                    <div key={faq.id} className="px-5 py-4">
+                    <div key={faq.id} className="px-4 sm:px-5 py-4">
                       <p className="text-[0.72rem] text-cyan-dark mb-1.5">{faq.categoria}</p>
                       <p className="text-[0.88rem] text-ink font-medium leading-snug">{faq.pregunta}</p>
                       <p className="mt-1.5 text-[0.82rem] text-slate leading-relaxed">{faq.respuesta}</p>

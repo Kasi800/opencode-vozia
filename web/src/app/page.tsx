@@ -13,7 +13,7 @@ export default function Home() {
   const faqs = getFaqs();
 
   return (
-    <div className="min-h-full bg-paper text-ink">
+    <div className="min-h-full bg-paper text-ink overflow-x-hidden">
       <Header />
       <main>
         <Hero />

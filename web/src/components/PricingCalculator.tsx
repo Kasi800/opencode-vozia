@@ -32,21 +32,21 @@ export function PricingCalculator() {
 
   return (
     <section id="tarifas" className="border-b border-line scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-        <div className="grid md:grid-cols-12 gap-10 md:gap-12">
-          <div className="md:col-span-5">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 py-12 sm:py-16 md:py-24">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-5">
             <p className="text-[0.9rem] text-slate mb-4 flex items-center gap-3">
-              <span className="inline-block w-6 h-px bg-cyan" aria-hidden="true" />
+              <span className="inline-block w-6 h-px bg-cyan shrink-0" aria-hidden="true" />
               Tarifas claras
             </p>
-            <h2 className="font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.12] tracking-[-0.02em] text-ink max-w-[28rem]">
+            <h2 className="font-display text-[clamp(1.85rem,5vw,3rem)] leading-[1.12] tracking-[-0.02em] text-ink max-w-[28rem]">
               Paga por los minutos que tu agente habla.
             </h2>
             <p className="mt-5 text-[1rem] leading-[1.8] text-slate max-w-[28rem]">
               Sin permanencia ni paquetes opacos. El precio baja a medida que crece tu volumen. Ajusta los minutos y el número de agentes para ver tu coste mensual.
             </p>
 
-            <div className="mt-10 space-y-3 text-[0.88rem]">
+            <div className="mt-8 sm:mt-10 space-y-3 text-[0.86rem] sm:text-[0.88rem]">
               {TIERS.map((t) => {
                 const active = t === calc.tier;
                 return (
@@ -56,14 +56,16 @@ export function PricingCalculator() {
                       active ? "border-cyan text-ink" : "border-line text-slate"
                     }`}
                   >
-                    <span className="flex items-center gap-2.5">
+                    <span className="flex items-center gap-2.5 min-w-0">
                       <span
-                        className={`inline-block w-1.5 h-1.5 rounded-full ${active ? "bg-cyan" : "bg-line"}`}
+                        className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${active ? "bg-cyan" : "bg-line"}`}
                         aria-hidden="true"
                       />
-                      {t.label}
+                      <span className="truncate">{t.label}</span>
                     </span>
-                    <span className={active ? "font-medium text-ink" : ""}>{t.rate.toFixed(2)} €/min</span>
+                    <span className={`shrink-0 tabular-nums ${active ? "font-medium text-ink" : ""}`}>
+                      {t.rate.toFixed(2)} €/min
+                    </span>
                   </div>
                 );
               })}
@@ -73,15 +75,15 @@ export function PricingCalculator() {
             </p>
           </div>
 
-          <div className="md:col-span-7">
-            <div className="bg-white border border-line rounded-lg p-6 md:p-8">
+          <div className="lg:col-span-7">
+            <div className="bg-white border border-line rounded-lg p-5 sm:p-6 md:p-8">
               <div className="space-y-8">
                 <div>
                   <div className="flex items-baseline justify-between gap-4 mb-3">
                     <label htmlFor="minutes" className="text-[0.9rem] font-medium text-ink">
                       Minutos al mes
                     </label>
-                    <span className="font-display text-[1.75rem] text-ink tabular-nums leading-none">
+                    <span className="font-display text-[1.6rem] sm:text-[1.75rem] text-ink tabular-nums leading-none">
                       {minutes.toLocaleString("es-ES")}
                     </span>
                   </div>
@@ -107,7 +109,7 @@ export function PricingCalculator() {
                     <label htmlFor="agents" className="text-[0.9rem] font-medium text-ink">
                       Agentes activos
                     </label>
-                    <span className="font-display text-[1.75rem] text-ink tabular-nums leading-none">
+                    <span className="font-display text-[1.6rem] sm:text-[1.75rem] text-ink tabular-nums leading-none">
                       {agents}
                     </span>
                   </div>
@@ -130,7 +132,7 @@ export function PricingCalculator() {
               </div>
 
               <div className="mt-8 pt-7 border-t border-line">
-                <div className="grid grid-cols-2 gap-x-6 gap-y-5 text-[0.88rem]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 text-[0.88rem]">
                   <div>
                     <p className="text-slate">Tarifa aplicada</p>
                     <p className="mt-1 text-ink font-medium tabular-nums">{calc.tier.rate.toFixed(2)} € / min</p>
@@ -152,7 +154,7 @@ export function PricingCalculator() {
                 <div className="mt-7 bg-ink text-white rounded-md px-5 py-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                   <div>
                     <p className="text-[0.8rem] text-white/60">Total mensual estimado</p>
-                    <p className="mt-1 font-display text-[2.2rem] leading-none tracking-tight tabular-nums">
+                    <p className="mt-1 font-display text-[2rem] sm:text-[2.2rem] leading-none tracking-tight tabular-nums">
                       {formatEur(calc.total)}
                     </p>
                   </div>
